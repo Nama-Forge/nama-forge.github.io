@@ -133,14 +133,19 @@ h2 {
 }
 
 .game {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: 36px;
   padding: 30px;
   background: var(--panel);
   border: 2px solid var(--edge);
   border-radius: 18px;
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+}
+
+.game-info {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+  margin-bottom: 28px;
 }
 
 .game-title {
@@ -206,18 +211,26 @@ h3 {
 
 .facts dd { margin: 0; font-weight: 700; text-align: right; }
 
+/* Store screenshots: a row that scrolls sideways and snaps to each image. */
 .shots {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  align-items: start;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(200px, 23%);
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 12px;
+  scrollbar-color: var(--edge) transparent;
 }
+
+.shots:focus-visible { outline: 2px solid var(--molten); outline-offset: 4px; border-radius: 12px; }
 
 .shots img {
   width: 100%;
   height: auto;
   border-radius: 12px;
   border: 2px solid var(--edge);
+  scroll-snap-align: start;
 }
 
 .about p { max-width: 42em; margin: 0; color: var(--dim); }
@@ -251,13 +264,15 @@ footer p { margin: 0; }
 .legal .updated { font-size: 16px; }
 
 @media (max-width: 860px) {
-  .game { grid-template-columns: 1fr; padding: 20px; }
+  .game { padding: 20px; }
+  .game-info { grid-template-columns: 1fr; gap: 22px; }
+  .shots { grid-auto-columns: minmax(180px, 42%); }
   .hero { padding: 44px 0 32px; }
 }
 
 @media (max-width: 480px) {
   nav { gap: 16px; }
-  .shots { gap: 8px; }
+  .shots { gap: 10px; grid-auto-columns: 62%; }
   .facts div { flex-direction: column; gap: 0; }
   .facts dd { text-align: left; }
 }
