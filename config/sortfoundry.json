@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "values": {
+    "hint_cost": 30,
+    "jar_cost": 120,
+    "max_extra_jars": 2,
+    "free_undos": 5,
+    "win_coins": 10,
+    "win_coins_hard": 25,
+    "flawless_coins": 10,
+    "flawless_coins_hard": 15,
+    "ad_coins": 25,
+    "daily_bonus_step": 20,
+    "daily_bonus_max_days": 7,
+    "interstitial_min_level": 6,
+    "interstitial_cooldown_sec": 90
+  }
+}
